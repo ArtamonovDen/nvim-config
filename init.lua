@@ -233,6 +233,7 @@ vim.pack.add({
 	},
 	"https://github.com/mrcjkb/rustaceanvim",
 	"https://github.com/christoomey/vim-tmux-navigator",
+  "https://github.com/MeanderingProgrammer/render-markdown.nvim",
 })
 
 -- ============================================================================
@@ -369,6 +370,8 @@ require("mini.git").setup({})
 
 
 require("mason").setup({})
+
+require("render-markdown").setup({})
 
 -- ============================================================================
 -- LSP, Linting, Formatting & Completion
