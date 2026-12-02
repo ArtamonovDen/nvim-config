@@ -244,8 +244,7 @@ vim.pack.add({
 require("nvim-treesitter").install({
 	"lua", "vim", "vimdoc",
 	"python", "bash",
-	"javascript", "typescript", "tsx",
-	"json", "css", "html",
+	"json",
 	"go", "rust", "c", "cpp",
 	"markdown", "markdown_inline",
 })
@@ -448,10 +447,8 @@ vim.lsp.config("lua_ls", {
 })
 vim.lsp.config("pyright", {})
 vim.lsp.config("bashls", {})
-vim.lsp.config("ts_ls", {})
 vim.lsp.config("gopls", {})
 vim.lsp.config("clangd", {})
-vim.lsp.config("omnisharp", {})
 
 vim.g.rustaceanvim = {
 	server = {
@@ -467,7 +464,6 @@ do
 	local ruff_format = require("efmls-configs.formatters.ruff")
 
 	local prettier_d = require("efmls-configs.formatters.prettier_d")
-	local eslint_d = require("efmls-configs.linters.eslint_d")
 
 	local shellcheck = require("efmls-configs.linters.shellcheck")
 	local shfmt = require("efmls-configs.formatters.shfmt")
@@ -485,21 +481,12 @@ do
 		c = { clangfmt, cpplint },
 		cpp = { clangfmt, cpplint },
 		go = { gofumpt, go_revive },
-		css = { prettier_d },
-		scss = { prettier_d },
-		html = { prettier_d },
-		javascript = { eslint_d, prettier_d },
-		javascriptreact = { eslint_d, prettier_d },
-		typescript = { eslint_d, prettier_d },
-		typescriptreact = { eslint_d, prettier_d },
 		json = { prettier_d },
 		jsonc = { prettier_d },
 		lua = { luacheck, stylua },
 		markdown = { prettier_d },
 		python = { ruff_lint, ruff_format },
 		sh = { shellcheck, shfmt },
-		vue = { eslint_d, prettier_d },
-		svelte = { eslint_d, prettier_d },
 	}
 
 	vim.lsp.config("efm", {
@@ -513,10 +500,8 @@ vim.lsp.enable({
 	"lua_ls",
 	"pyright",
 	"bashls",
-	"ts_ls",
 	"gopls",
 	"clangd",
-	"omnisharp",
 	"efm",
 })
 

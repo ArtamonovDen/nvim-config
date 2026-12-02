@@ -45,10 +45,7 @@ brew install efm-langserver
 | Rust | rust-analyzer via rustaceanvim | rustfmt via rust-analyzer | Install [Rust with rustup](https://rustup.rs/), then run `rustup component add rust-analyzer rustfmt rust-src`. |
 | Lua | Lua Language Server | StyLua and Luacheck through EFM | `brew install lua-language-server stylua luacheck` |
 | Shell / Bash | Bash Language Server | shfmt and ShellCheck through EFM | `brew install node shfmt shellcheck` and `npm install -g bash-language-server` |
-| JavaScript / TypeScript / JSX / TSX | TypeScript Language Server | prettierd and eslint_d through EFM | `brew install node prettierd` and `npm install -g 'typescript@<7' typescript-language-server eslint_d` |
-| Vue / Svelte | | prettierd and eslint_d through EFM | Use the same formatting and linting tools as JavaScript. |
-| HTML / CSS / SCSS / JSON / JSONC / Markdown | | prettierd through EFM | `brew install prettierd` |
-| C# | OmniSharp | | Run `:MasonInstall omnisharp` inside Neovim and install the .NET SDK required by your project. |
+| JSON / JSONC / Markdown | | prettierd through EFM | `brew install prettierd` |
 
 Run `pipx ensurepath` after installing cpplint if its command is missing, then open a fresh terminal. If `clangd` is unavailable, install LLVM with `brew install llvm` and put `$(brew --prefix llvm)/bin` on your shell's `PATH`. For CMake projects, `cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON` supplies clangd with the project's include paths and compiler flags when using a Makefiles or Ninja generator. Put a `.clang-format` file in the project to control its C/C++ formatting.
 
@@ -97,6 +94,6 @@ The renderer is installed on first launch and uses the configured `markdown` and
 | `rustaceanvim` | Rust language-server integration |
 | `vim-tmux-navigator` | Navigation between Neovim splits and tmux panes |
 
-The configured Tree-sitter parsers cover Lua, Vimscript, Vim help, Python, Bash, JavaScript, TypeScript, TSX, JSON, CSS, HTML, Go, Rust, C, C++, Markdown, and inline Markdown.
+The configured Tree-sitter parsers include Lua, Vimscript, Vim help, Python, Bash, JSON, Go, Rust, C, C++, Markdown, and inline Markdown.
 
 Use `:lua vim.pack.update()` to review and apply plugin updates.
